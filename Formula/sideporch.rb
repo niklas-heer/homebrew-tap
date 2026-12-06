@@ -11,25 +11,25 @@ class Sideporch < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/niklas-heer/sideporch/releases/download/v0.7.2/sideporch-0.7.2-aarch64-apple-darwin.tar.gz"
-      sha256 "c12b3f60bc5040fe12349cd50566ee00c222e40d2ac76a6a491a8b629effdbae"
+      url "https://github.com/niklas-heer/sideporch/releases/download/v0.7.3/sideporch-0.7.3-aarch64-apple-darwin.tar.gz"
+      sha256 "8d8cdd2ffd97f62c0d2bc22d489a94486d27018813b058d33db91cfeab75b75a"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/sideporch/releases/download/v0.7.2/sideporch-0.7.2-x86_64-apple-darwin.tar.gz"
-      sha256 "4f68b70ddf64ba914bc5ef91597771d399c8ad68a2dd80eeaf163436112b1908"
+      url "https://github.com/niklas-heer/sideporch/releases/download/v0.7.3/sideporch-0.7.3-x86_64-apple-darwin.tar.gz"
+      sha256 "1635d1b5a385aea937e49608a5756c54085ee144bc322974c6c7ad79a166ba6d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/niklas-heer/sideporch/releases/download/v0.7.2/sideporch-0.7.2-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "ba3986b4619692e70700008cbca737aa0e287f661c76900f1be37a16eaa34cd8"
+      url "https://github.com/niklas-heer/sideporch/releases/download/v0.7.3/sideporch-0.7.3-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "e39800c722e337b5b6d01dd4b01734d12f5687e13e8d2a53926a27f9177aca65"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/sideporch/releases/download/v0.7.2/sideporch-0.7.2-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "c721c919ecb0c987013f3174a17d653422deda9f8332b974a7cf7d3fade779c1"
+      url "https://github.com/niklas-heer/sideporch/releases/download/v0.7.3/sideporch-0.7.3-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "42afceb5e22a9df31f4449a00f804516d5864a689fc6ad96579d2c5931aeaa1e"
     end
   end
 
