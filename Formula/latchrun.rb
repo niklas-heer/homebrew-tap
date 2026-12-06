@@ -7,25 +7,25 @@ class Latchrun < Formula
     depends_on macos: :sequoia
 
     on_arm do
-      url "https://github.com/niklas-heer/latchrun/releases/download/v0.4.0/latchrun-v0.4.0-aarch64-apple-darwin.tar.gz"
-      sha256 "3ce80a07abd12e158657553d73257f8061266382668422a1a9a8d988985b14ea"
+      url "https://github.com/niklas-heer/latchrun/releases/download/v0.4.1/latchrun-v0.4.1-aarch64-apple-darwin.tar.gz"
+      sha256 "9c969efc7e9895d7f8f658a1256f5b02a50f127016c6a3ec3498249116300a34"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/latchrun/releases/download/v0.4.0/latchrun-v0.4.0-x86_64-apple-darwin.tar.gz"
-      sha256 "d06f885742f96a907879de869da2ae0e91e45cfa4c176f46a3fa2ed522e453a5"
+      url "https://github.com/niklas-heer/latchrun/releases/download/v0.4.1/latchrun-v0.4.1-x86_64-apple-darwin.tar.gz"
+      sha256 "9f5e17a51233d5a21c472c2285e1edc2434a5b8c2318ac07e5850f5df3684da0"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/niklas-heer/latchrun/releases/download/v0.4.0/latchrun-v0.4.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "2b40823b60c75404d2783b3b0886768404c2fd6bfb039c276d2e8b4085838831"
+      url "https://github.com/niklas-heer/latchrun/releases/download/v0.4.1/latchrun-v0.4.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "5dbe30750a3770c10b0b59b227cdd34bb8a7b62473f13567fa073ac63f498a05"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/latchrun/releases/download/v0.4.0/latchrun-v0.4.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "7c8083c1e14bb1539346c0758690f461927d79e805d6ece5f43cb5c8102f5eaa"
+      url "https://github.com/niklas-heer/latchrun/releases/download/v0.4.1/latchrun-v0.4.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "4916f55874a36ea533610269fec6bfcd13fb903e9b4316123dbfb077f4cc5c5f"
     end
   end
 
