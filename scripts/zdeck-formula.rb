@@ -1,0 +1,96 @@
+require "json"
+
+module ZdeckFormula
+  TARGETS = %w[aarch64-apple-darwin x86_64-apple-darwin aarch64-unknown-linux-gnu x86_64-unknown-linux-gnu].freeze
+
+  def self.render(release, manifest)
+    tag = release.fetch("tag_name")
+    raise "Expected a published stable vX.Y.Z release" unless tag.match?(/\Av\d+\.\d+\.\d+\z/) &&
+                                                            release["draft"] == false && release["prerelease"] == false
+
+    names = TARGETS.map { |target| "zdeck-#{tag}-#{target}.tar.gz" }
+    assets = release.fetch("assets").map { |asset| asset.fetch("name") }
+    raise "Release is missing required assets" unless (names + ["SHA256SUMS"] - assets).empty?
+
+    checksums = {}
+    manifest.each_line do |line|
+      match = line.chomp.match(/\A([a-f0-9]{64})  (?:\.\/)?([^\/]+)\z/)
+      raise "Invalid checksum entry" unless match
+      raise "Duplicate checksum" if checksums.key?(match[2])
+
+      checksums[match[2]] = match[1]
+    end
+    raise "Checksums must cover exactly the four release archives" unless checksums.keys.sort == names.sort
+
+    stanzas = TARGETS.each_slice(2).with_index.map do |targets, index|
+      platform = index.zero? ? "macos" : "linux"
+      architectures = targets.each_with_index.map do |target, arch|
+        name = "zdeck-#{tag}-#{target}.tar.gz"
+        <<~RUBY.chomp
+          on_#{arch.zero? ? "arm" : "intel"} do
+            url "https://github.com/niklas-heer/zdeck/releases/download/#{tag}/#{name}"
+            sha256 "#{checksums.fetch(name)}"
+          end
+        RUBY
+      end.join("\n\n").lines.map { |line| line.strip.empty? ? "\n" : "    #{line}" }.join
+      "  on_#{platform} do\n#{architectures}\n  end"
+    end.join("\n\n")
+
+    <<~RUBY
+      class Zdeck < Formula
+        desc "Inline IDE interface over a persistent Zsh or Bash session"
+        homepage "https://github.com/niklas-heer/zdeck"
+        license "MIT"
+
+        head do
+          url "https://github.com/niklas-heer/zdeck.git", branch: "main"
+
+          depends_on "rust" => :build
+        end
+
+      #{stanzas}
+
+        def install
+          if build.head?
+            system "cargo", "install", *std_cargo_args(path: "crates/zdeck-cli")
+          else
+            bin.install "zdeck"
+          end
+        end
+
+        def caveats
+          return unless OS.linux?
+
+          <<~EOS
+            zdeck wraps Zsh by default. Install zsh with your system package
+            manager, or run `zdeck --shell bash`.
+            The Linux release binaries require host glibc 2.39 or newer.
+          EOS
+        end
+
+        test do
+          expected = build.head? ? "zdeck " : "zdeck \#{version}"
+          assert_match expected, shell_output("\#{bin}/zdeck --version")
+          assert_match "tokyo-night", shell_output("\#{bin}/zdeck themes")
+
+          bash_report = JSON.parse(shell_output("\#{bin}/zdeck doctor --shell bash --json"))
+          assert bash_report.fetch("healthy")
+          bash_check = bash_report.fetch("checks").find { |check| check.fetch("name") == "bash" }
+          assert_equal "ok", bash_check.fetch("status")
+
+          if OS.mac?
+            zsh_report = JSON.parse(shell_output("\#{bin}/zdeck doctor --shell zsh --json"))
+            assert zsh_report.fetch("healthy")
+            zsh_check = zsh_report.fetch("checks").find { |check| check.fetch("name") == "zsh" }
+            assert_equal "ok", zsh_check.fetch("status")
+          end
+        end
+      end
+    RUBY
+  end
+end
+
+if $PROGRAM_NAME == __FILE__
+  abort "Usage: ruby zdeck-formula.rb release.json SHA256SUMS" unless ARGV.length == 2
+  puts ZdeckFormula.render(JSON.parse(File.read(ARGV[0])), File.read(ARGV[1]))
+end
