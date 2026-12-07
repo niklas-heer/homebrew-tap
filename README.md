@@ -97,6 +97,18 @@ Markdown todos at terminal speed.
 brew install niklas-heer/tap/tdx
 ```
 
+## zdeck
+
+An inline IDE interface over a persistent Zsh or Bash session. Keep your existing shell configuration, aliases, functions, and full-screen tools while gaining live completions, Up-key history recall, fuzzy file search, and themes.
+
+```bash
+brew install niklas-heer/tap/zdeck
+```
+
+Native binaries for macOS (Apple silicon on macOS 11+ and Intel on macOS 10.12+) and GNU/Linux with glibc 2.39+, on ARM64 and x86-64. `brew install --HEAD niklas-heer/tap/zdeck` builds from source. See the [zdeck guide](https://github.com/niklas-heer/zdeck#readme).
+
+The **Update zdeck** workflow checks published stable releases hourly or on manual dispatch. It renders the formula from the release's `SHA256SUMS`, tests installation on macOS and Linux (ARM64 and x86-64), and opens an update PR. Merge that PR to publish the formula.
+
 ## Keywink
 
 Command launcher with memorable key sequences and an on-screen key guide.
