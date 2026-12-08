@@ -54,7 +54,10 @@ module MorrowFormula
         def install
           if build.head?
             system "cargo", "install", *std_cargo_args(path: "crates/morrow-cli")
+            system "cargo", "build", "--release", "--locked", "-p", "morrow-ffi"
             include.install "c/include/morrow.h", "cpp/include/morrow.hpp"
+            lib.install "target/release/libmorrow_ffi.a"
+            lib.install "target/release/\#{shared_library("libmorrow_ffi")}"
             (pkgshare/"std").install Dir["crates/morrow-std/std/*.mr"]
           else
             bin.install "bin/morrow"

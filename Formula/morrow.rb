@@ -11,32 +11,35 @@ class Morrow < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/morrow-lang/morrow/releases/download/v0.6.0/morrow-0.6.0-aarch64-apple-darwin.tar.gz"
-      sha256 "af5f9d3ad842d6f50a97c286f5b97f5f1d32caa5181b7ef533daf3959ded7b9b"
+      url "https://github.com/morrow-lang/morrow/releases/download/v0.7.0/morrow-0.7.0-aarch64-apple-darwin.tar.gz"
+      sha256 "9831fed3cf1de417a847d3851cca9cbc698bd1cb62e8f718a8a2d16a17722e8c"
     end
 
     on_intel do
-      url "https://github.com/morrow-lang/morrow/releases/download/v0.6.0/morrow-0.6.0-x86_64-apple-darwin.tar.gz"
-      sha256 "bb5a950f75c77055916e49bc861967508d96222a8420a01081b5e3dd1751bce9"
+      url "https://github.com/morrow-lang/morrow/releases/download/v0.7.0/morrow-0.7.0-x86_64-apple-darwin.tar.gz"
+      sha256 "8ed6ecaf95d59d9f31aff2075fcf6c2b4c1f947abcf335c4f2feccef0770dd1f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/morrow-lang/morrow/releases/download/v0.6.0/morrow-0.6.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "2447cc6a1fd20c20b70daf341ca9e17de02ff8c1bc5ec10ea97dcdaf32c76809"
+      url "https://github.com/morrow-lang/morrow/releases/download/v0.7.0/morrow-0.7.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "30480dd9a4cdc223e8761828cf1e8639dda1c1b6ae118f38ce1f7092b4b3b290"
     end
 
     on_intel do
-      url "https://github.com/morrow-lang/morrow/releases/download/v0.6.0/morrow-0.6.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "43c15147f04f3aa9efd17098b70ce43bb152d3fba887d3eb0160a2cd9a3dd816"
+      url "https://github.com/morrow-lang/morrow/releases/download/v0.7.0/morrow-0.7.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "d4794deb1096286b9d79a0f9c7bb98081efed6ed34fc3b564bc2becfb1d8e95e"
     end
   end
 
   def install
     if build.head?
       system "cargo", "install", *std_cargo_args(path: "crates/morrow-cli")
+      system "cargo", "build", "--release", "--locked", "-p", "morrow-ffi"
       include.install "c/include/morrow.h", "cpp/include/morrow.hpp"
+      lib.install "target/release/libmorrow_ffi.a"
+      lib.install "target/release/#{shared_library("libmorrow_ffi")}"
       (pkgshare/"std").install Dir["crates/morrow-std/std/*.mr"]
     else
       bin.install "bin/morrow"

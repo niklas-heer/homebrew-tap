@@ -18,6 +18,9 @@ class MorrowFormulaTest < Minitest::Test
     end
     assert_equal 4, formula.scan('sha256 "').size
     assert_includes formula, 'std_cargo_args(path: "crates/morrow-cli")'
+    assert_includes formula, 'system "cargo", "build", "--release", "--locked", "-p", "morrow-ffi"'
+    assert_includes formula, 'lib.install "target/release/libmorrow_ffi.a"'
+    assert_includes formula, 'lib.install "target/release/#{shared_library("libmorrow_ffi")}"'
   end
 
   def test_accepts_manifest_without_dot_slash_prefix
