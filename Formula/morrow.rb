@@ -58,7 +58,7 @@ class Morrow < Formula
     expected = build.head? ? "morrow " : "morrow #{version}"
     assert_match expected, shell_output("#{bin}/morrow --version")
     assert_equal "3", shell_output("#{bin}/morrow run -e '1 + 2'").strip
-    assert_predicate include/"morrow.h", :exist?
-    assert_predicate pkgshare/"std/math.mr", :exist?
+    assert_path_exists include/"morrow.h"
+    assert_path_exists pkgshare/"std/math.mr"
   end
 end
