@@ -4,7 +4,7 @@ Homebrew formulae and casks maintained by Niklas Heer.
 
 ## Morrow
 
-A tiny, statically typed, deterministic, sandboxed language you can embed in 10 host ecosystems or run as capability-gated standalone scripts.
+A tiny, statically typed, deterministic, sandboxed language you can embed in 17 host languages or run as capability-gated standalone scripts.
 
 ```bash
 brew install niklas-heer/tap/morrow

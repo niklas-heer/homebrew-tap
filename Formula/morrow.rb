@@ -11,32 +11,32 @@ class Morrow < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/morrow-lang/morrow/releases/download/v0.7.0/morrow-0.7.0-aarch64-apple-darwin.tar.gz"
-      sha256 "9831fed3cf1de417a847d3851cca9cbc698bd1cb62e8f718a8a2d16a17722e8c"
+      url "https://github.com/morrow-lang/morrow/releases/download/v0.8.0/morrow-0.8.0-aarch64-apple-darwin.tar.gz"
+      sha256 "dbe538f195697671773cf6165913e15ef43ab41855c51e3820d9b9beee2d4e8e"
     end
 
     on_intel do
-      url "https://github.com/morrow-lang/morrow/releases/download/v0.7.0/morrow-0.7.0-x86_64-apple-darwin.tar.gz"
-      sha256 "8ed6ecaf95d59d9f31aff2075fcf6c2b4c1f947abcf335c4f2feccef0770dd1f"
+      url "https://github.com/morrow-lang/morrow/releases/download/v0.8.0/morrow-0.8.0-x86_64-apple-darwin.tar.gz"
+      sha256 "f58ad99fa7fbd0a199e1b6fd2e970f2b096a34d551c49db059d1a5e49ea4224a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/morrow-lang/morrow/releases/download/v0.7.0/morrow-0.7.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "30480dd9a4cdc223e8761828cf1e8639dda1c1b6ae118f38ce1f7092b4b3b290"
+      url "https://github.com/morrow-lang/morrow/releases/download/v0.8.0/morrow-0.8.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "04b5a4bc9205f77a116886a2640942cbb6692f9ad1fae3fb083eb1ee617908e7"
     end
 
     on_intel do
-      url "https://github.com/morrow-lang/morrow/releases/download/v0.7.0/morrow-0.7.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "d4794deb1096286b9d79a0f9c7bb98081efed6ed34fc3b564bc2becfb1d8e95e"
+      url "https://github.com/morrow-lang/morrow/releases/download/v0.8.0/morrow-0.8.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "31ada237f02e6419a8bec43465e19a17de4ab1585312c9f02b2f39850a5deb0c"
     end
   end
 
   def install
     if build.head?
       system "cargo", "install", *std_cargo_args(path: "crates/morrow-cli")
-      system "cargo", "build", "--release", "--locked", "-p", "morrow-ffi"
+      system "cargo", "rustc", "--release", "--locked", "-p", "morrow-ffi", "--lib"
       include.install "c/include/morrow.h", "cpp/include/morrow.hpp"
       lib.install "target/release/libmorrow_ffi.a"
       lib.install "target/release/#{shared_library("libmorrow_ffi")}"
