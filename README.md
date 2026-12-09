@@ -2,6 +2,18 @@
 
 Homebrew formulae and casks maintained by Niklas Heer.
 
+## Morrow
+
+A tiny, statically typed, deterministic, sandboxed language you can embed in 17 host languages or run as capability-gated standalone scripts.
+
+```bash
+brew install niklas-heer/tap/morrow
+```
+
+Installs the `morrow` CLI (including compiler, stdlib, and LSP), C99 and C++20 headers, `libmorrow_ffi`, and the `std/*.mr` modules for macOS and GNU/Linux on ARM64 and x86-64. `brew install --HEAD niklas-heer/tap/morrow` builds from source. See [morrow-lang.org](https://morrow-lang.org).
+
+The **Update Morrow** workflow checks published stable releases hourly or on manual dispatch. It renders the formula from the release's `SHA256SUMS`, tests installation on macOS and Linux (ARM64 and x86-64), and opens an update PR. Merge that PR to publish the formula.
+
 ## vrdx
 
 Engineering decisions in Markdown, with a local graph dashboard and AI-friendly CLI.
