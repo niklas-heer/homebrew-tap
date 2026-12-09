@@ -1,0 +1,52 @@
+name: Zeile formula
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Formula/zeile.rb
+      - .github/workflows/zeile.yml
+  pull_request:
+    paths:
+      - Formula/zeile.rb
+      - .github/workflows/zeile.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zeile-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  homebrew:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: Homebrew/actions/setup-homebrew@848c272c7bfe984a197bd4d16383f4c106ec61e6
+        with:
+          stable: true
+      - name: Install and test formula
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          brew tap niklas-heer/tap
+          tap_formula="$(brew --repository niklas-heer/tap)/Formula/zeile.rb"
+          if ! [ Formula/zeile.rb -ef "$tap_formula" ]; then
+            cp Formula/zeile.rb "$tap_formula"
+          fi
+          brew install niklas-heer/tap/zeile
+          brew test niklas-heer/tap/zeile
+      - name: Check formula style and metadata
+        if: matrix.runner == 'macos-15'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          brew style niklas-heer/tap/zeile
+          brew audit --strict --online niklas-heer/tap/zeile
