@@ -121,6 +121,16 @@ Native binaries for macOS (Apple silicon on macOS 11+ and Intel on macOS 10.12+)
 
 The **Update zdeck** workflow checks published stable releases hourly or on manual dispatch. It renders the formula from the release's `SHA256SUMS`, tests installation on macOS and Linux (ARM64 and x86-64), and opens an update PR. Merge that PR to publish the formula.
 
+## Zeile
+
+A native, GPU-rendered modal code editor in Rust powered by Rune and Morrow, with built-in Org-mode, Obsidian-style knowledge graphs, Agent Studio, an integrated PTY terminal, live Omarchy theme syncing, and local Wrapped stats.
+
+```bash
+brew install niklas-heer/tap/zeile
+```
+
+Native binaries for macOS on Apple silicon and GNU/Linux with glibc 2.39+ on x86-64. `brew install --HEAD niklas-heer/tap/zeile` builds from source. See the [Zeile guide](https://github.com/niklas-heer/zeile#readme).
+
 ## Keywink
 
 Command launcher with memorable key sequences and an on-screen key guide.
