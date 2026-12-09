@@ -13,25 +13,25 @@ class Repot < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/niklas-heer/repot/releases/download/v0.4.1/repot-0.4.1-aarch64-apple-darwin.tar.gz"
-      sha256 "cc528dd89273bbac5f38c295c25490bee275cf50496a4e39959c101277684568"
+      url "https://github.com/niklas-heer/repot/releases/download/v0.4.2/repot-0.4.2-aarch64-apple-darwin.tar.gz"
+      sha256 "db88b626f302e7ad301fdfea1d92f9188d4f8fbbbe22d3b70bd428a332762c96"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/repot/releases/download/v0.4.1/repot-0.4.1-x86_64-apple-darwin.tar.gz"
-      sha256 "38dcd2ef93dae24acebfc8aa849b7e3eec12fd7f683d1de9d67ca031c057a9c9"
+      url "https://github.com/niklas-heer/repot/releases/download/v0.4.2/repot-0.4.2-x86_64-apple-darwin.tar.gz"
+      sha256 "430580b4a67fcb4d24b01d1da1d0551a8119b9aa6c0fdb9db707999c5c63b175"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/niklas-heer/repot/releases/download/v0.4.1/repot-0.4.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "04e1ee594c25e0a72874ea1530b77d3cb4bdaf294e6c2be113450044ce003157"
+      url "https://github.com/niklas-heer/repot/releases/download/v0.4.2/repot-0.4.2-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "e206a2e4bfe74137081e78324466720962c24e8685cecd11117630035921df1a"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/repot/releases/download/v0.4.1/repot-0.4.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "30778819690759c444c7c64edfd8712fd3d10ccf06f573ce5c22571245856835"
+      url "https://github.com/niklas-heer/repot/releases/download/v0.4.2/repot-0.4.2-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "b68522dca078ba2f41cbcc4c8ce5f69012626d5651a59ed9d7fa80f895eff901"
     end
   end
 
