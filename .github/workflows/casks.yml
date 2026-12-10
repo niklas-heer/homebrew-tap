@@ -31,6 +31,8 @@ jobs:
             app: Focal.app
           - cask: takewise
             app: Takewise.app
+          - cask: zeile
+            app: Zeile.app
     runs-on: macos-15
     timeout-minutes: 20
     permissions:
