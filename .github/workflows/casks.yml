@@ -72,7 +72,7 @@ jobs:
         run: |
           short="${VERSION%%,*}"
           branch="update/$CASK-$(printf '%s' "$VERSION" | tr , -)"
-          if [ "$(gh pr list --head "$branch" --json number --jq length)" -gt 0 ]; then
+          if [ "$(gh pr list --state all --head "$branch" --json number --jq length)" -gt 0 ]; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
@@ -81,8 +81,13 @@ jobs:
           git add "Casks/$CASK.rb"
           git diff --cached --quiet && exit 0
           git commit -m "chore($CASK): update to $short"
-          git push origin "$branch"
-          gh pr create --base main --head "$branch" --title "chore($CASK): update to $short" --body "Bumped from the Sparkle appcast. Style, strict online audit, install, Gatekeeper assessment, and uninstall passed on macOS 15 (ARM64). Merge to publish the cask update."
+          # Homebrew/actions/setup-homebrew replaces the workspace with a fresh
+          # tap repo under $(brew --repository), dropping actions/checkout's git
+          # credentials. Pass GITHUB_TOKEN via a one-shot extraheader instead.
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push --force origin "$branch"
+          gh pr create --base main --head "$branch" --title "chore($CASK): update to $short" --body "Bumped from the upstream release feed. Style, strict online audit, install, Gatekeeper assessment, and uninstall passed on macOS 15 (ARM64). Merge to publish the cask update."
           # Pull requests opened with GITHUB_TOKEN start their pull_request run in
           # 'action_required' (a maintainer must approve it). A dispatched run is not
           # gated, so verify the pushed branch that way; its checks show on the PR.
