@@ -11,25 +11,25 @@ class Zdeck < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/niklas-heer/zdeck/releases/download/v1.0.0/zdeck-v1.0.0-aarch64-apple-darwin.tar.gz"
-      sha256 "f497413eb8d8d855d28a777fa1d4644ed29425b32c22d1381007758ded14dba5"
+      url "https://github.com/niklas-heer/zdeck/releases/download/v1.1.0/zdeck-v1.1.0-aarch64-apple-darwin.tar.gz"
+      sha256 "61317c72f4bb88d00d090d935a01b06b5d179b95f277cf7d9b048a15c828508d"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/zdeck/releases/download/v1.0.0/zdeck-v1.0.0-x86_64-apple-darwin.tar.gz"
-      sha256 "90b8e236cd55ffb674014f35f31d215b1e0eaf8819b5ff34615e3dcdb8034f10"
+      url "https://github.com/niklas-heer/zdeck/releases/download/v1.1.0/zdeck-v1.1.0-x86_64-apple-darwin.tar.gz"
+      sha256 "54e397ddff63ae68a61271ebdd2de2b35fb51a55e928a6769726bf595921dcce"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/niklas-heer/zdeck/releases/download/v1.0.0/zdeck-v1.0.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "b1467f594f358b5feee57563d41217764d56a98f3673c727ccb013d909790a37"
+      url "https://github.com/niklas-heer/zdeck/releases/download/v1.1.0/zdeck-v1.1.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "432bede048fc6c10c2aea8609fc5264352d4ecd9cdeef4ba8be31878f305ea58"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/zdeck/releases/download/v1.0.0/zdeck-v1.0.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "2663258ea0ee49373ae6eaf211d7e316d8de5d60ca01581be2d5849c7c321588"
+      url "https://github.com/niklas-heer/zdeck/releases/download/v1.1.0/zdeck-v1.1.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "1599a99c4309f3d8a49563c5da2167da6c3e282f2a654262b73ee68992733800"
     end
   end
 
