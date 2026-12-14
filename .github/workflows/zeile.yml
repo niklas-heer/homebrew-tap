@@ -1,52 +1,113 @@
-name: Zeile formula
+name: Zeile packages
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - Formula/zeile.rb
-      - .github/workflows/zeile.yml
-  pull_request:
-    paths:
-      - Formula/zeile.rb
-      - .github/workflows/zeile.yml
+  schedule:
+    - cron: '12 * * * *'
   workflow_dispatch:
+  pull_request:
+    paths: ['Formula/zeile.rb', 'Casks/zeile.rb', 'scripts/*zeile*', '.github/workflows/zeile.yml']
 
 permissions:
   contents: read
 
-concurrency:
-  group: zeile-${{ github.ref }}
-  cancel-in-progress: false
+concurrency: zeile-${{ github.ref }}
 
 jobs:
-  homebrew:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: python3 scripts/test-zeile.py
+      - name: Verify the stable release
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            python3 scripts/update-zeile.py
+          fi
+          if git diff --quiet; then
+            echo changed=false >> "$GITHUB_OUTPUT"
+          else
+            echo changed=true >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: zeile-recipes
+          path: |
+            Formula/zeile.rb
+            Casks/zeile.rb
+
+  install:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true' || github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
         runner: [macos-15, ubuntu-24.04]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+      HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: Homebrew/actions/setup-homebrew@848c272c7bfe984a197bd4d16383f4c106ec61e6
         with:
           stable: true
-      - name: Install and test formula
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: '1'
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          name: zeile-recipes
+      - name: Test the CLI and the bundled examples
         run: |
-          brew tap niklas-heer/tap
-          tap_formula="$(brew --repository niklas-heer/tap)/Formula/zeile.rb"
-          if ! [ Formula/zeile.rb -ef "$tap_formula" ]; then
-            cp Formula/zeile.rb "$tap_formula"
-          fi
-          brew install niklas-heer/tap/zeile
+          tap="$(brew --repository niklas-heer/tap)"
+          for file in Formula/zeile.rb Casks/zeile.rb; do
+            if ! [ "$file" -ef "$tap/$file" ]; then cp "$file" "$tap/$file"; fi
+          done
+          brew install --formula niklas-heer/tap/zeile
           brew test niklas-heer/tap/zeile
-      - name: Check formula style and metadata
-        if: matrix.runner == 'macos-15'
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: '1'
+          brew uninstall --formula niklas-heer/tap/zeile
+      - name: Test the managed app and CLI together
+        if: runner.os == 'macOS'
         run: |
-          brew style niklas-heer/tap/zeile
-          brew audit --strict --online niklas-heer/tap/zeile
+          brew style Formula/zeile.rb Casks/zeile.rb
+          brew audit --strict --online --formula niklas-heer/tap/zeile
+          brew audit --strict --online --cask niklas-heer/tap/zeile
+          brew install --cask niklas-heer/tap/zeile
+          spctl --assess --verbose=2 /Applications/Zeile.app
+          test "$(xattr -p com.niklasheer.zeile.homebrew /Applications/Zeile.app)" = 1
+          zeile --version
+          (cd "$(mktemp -d)" && zeile plugin catalog --json | jq -e '.count >= 12')
+          brew uninstall --cask niklas-heer/tap/zeile
+
+  publish:
+    needs: [prepare, install]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          name: zeile-recipes
+      - name: Publish only the two tested recipes through a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          version=$(sed -n 's/^  version "\([0-9.]*\),.*"/\1/p' Casks/zeile.rb)
+          test "v$version" = "$(gh api repos/niklas-heer/zeile/releases/latest --jq .tag_name)"
+          branch="update/zeile-verified-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git commit -m "chore(zeile): update both packages to $version" -- Casks/zeile.rb Formula/zeile.rb
+          git push origin "$branch"
+          pr=$(gh pr create --head "$branch" --base main --title "chore(zeile): ship $version" --body "Verified the release checksums and tested the CLI on macOS and Linux, plus the notarized app on Apple silicon.")
+          gh pr merge "$pr" --squash --match-head-commit "$(git rev-parse HEAD)"
