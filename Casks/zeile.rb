@@ -1,6 +1,6 @@
 cask "zeile" do
-  version "1.5.0,1"
-  sha256 "ae96798ca82c5c586b2faeaf6502406e92bd6ae38c8e49ffd910ae4247699a74"
+  version "1.6.0,1"
+  sha256 "7e1e4dbc9d53fa478b16235020a427065425d5ef7ea25cddf5e636bedc30189a"
 
   url "https://github.com/niklas-heer/zeile/releases/download/v#{version.csv.first}/Zeile-#{version.csv.first}-#{version.csv.second}.zip"
   name "Zeile"
