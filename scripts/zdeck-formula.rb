@@ -62,8 +62,8 @@ module ZdeckFormula
           return unless OS.linux?
 
           <<~EOS
-            zdeck wraps Zsh by default. Install zsh with your system package
-            manager, or run `zdeck --shell bash`.
+            Run `zdeck` to start your shell. Choose Bash or Zsh explicitly with
+            `zdeck --shell bash` or `zdeck --shell zsh`.
             The Linux release binaries require host glibc 2.39 or newer.
           EOS
         end
