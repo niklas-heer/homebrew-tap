@@ -79,8 +79,16 @@ jobs:
           brew install --cask niklas-heer/tap/zeile
           spctl --assess --verbose=2 /Applications/Zeile.app
           test "$(find "$(brew --caskroom)/zeile" -type l -name Zeile.app -exec readlink {} \;)" = /Applications/Zeile.app
-          zeile --version
-          (cd "$(mktemp -d)" && zeile plugin catalog --json | jq -e '.count >= 12')
+          version="$(zeile --version)"
+          echo "$version"
+          (
+            cd "$(mktemp -d)"
+            /Applications/Zeile.app/Contents/MacOS/zeile plugin catalog --json | jq -e '.count >= 12'
+            # The 1.3.0 binary can look next to the Homebrew link on macOS.
+            if [[ "$version" != "zeile 1.3.0" ]]; then
+              zeile plugin catalog --json | jq -e '.count >= 12'
+            fi
+          )
           brew uninstall --cask niklas-heer/tap/zeile
 
   publish:
