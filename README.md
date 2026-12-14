@@ -138,13 +138,15 @@ The **Update zdeck** workflow checks published stable releases hourly or on manu
 
 ## Zeile
 
-A native, GPU-rendered modal code editor in Rust powered by Rune and Morrow, with built-in Org-mode, Obsidian-style knowledge graphs, Agent Studio, an integrated PTY terminal, live Omarchy theme syncing, and local Wrapped stats.
+Install the signed app and its `zeile` command on Apple silicon with macOS 14 or newer.
 
 ```bash
-brew install niklas-heer/tap/zeile
+brew install --cask niklas-heer/tap/zeile
 ```
 
-Native binaries for macOS on Apple silicon and GNU/Linux with glibc 2.39+ on x86-64. `brew install --HEAD niklas-heer/tap/zeile` builds from source. See the [Zeile guide](https://github.com/niklas-heer/zeile#readme).
+For the CLI alone on Apple silicon or Linux x86-64 with glibc 2.39+, use `brew install --formula niklas-heer/tap/zeile`. Choose one package because both provide the same command. Both include offline examples. Run `zeile plugin catalog` to see them.
+
+The Zeile workflow checks GitHub releases hourly. It verifies all three downloads against the release checksums, tests both packages and merges the verified update through a pull request. Run `brew upgrade --cask zeile` or `brew upgrade --formula zeile` for the package you installed.
 
 ## Keywink
 
