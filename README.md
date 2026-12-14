@@ -109,6 +109,21 @@ Markdown todos at terminal speed.
 brew install niklas-heer/tap/tdx
 ```
 
+## Yearwood
+
+Replay decisions on a writable database branch while keeping the original history.
+
+```bash
+brew install niklas-heer/tap/yearwood
+yearwood pricing shop.db refunds.html
+```
+
+Open `refunds.html` to compare discount policies. Use fresh paths and disposable data.
+The [Yearwood CLI](https://github.com/niklas-heer/yearwood#readme) runs on macOS 15 or later
+and Linux, on ARM64 and x86-64. Linux ARM64 needs glibc 2.39 or later.
+The hourly update workflow checks release digests
+and tests all four installations before it opens a pull request.
+
 ## zdeck
 
 An inline IDE interface over a persistent Zsh or Bash session. Keep your existing shell configuration, aliases, functions, and full-screen tools while gaining live completions, Up-key history recall, fuzzy file search, and themes.
