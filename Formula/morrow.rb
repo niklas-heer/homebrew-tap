@@ -11,25 +11,25 @@ class Morrow < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/morrow-lang/morrow/releases/download/v1.3.0/morrow-1.3.0-aarch64-apple-darwin.tar.gz"
-      sha256 "6e432b1a75b01e77a6b3e5384877fe2aa094291fcf5a97cd7f4ef3cebdc8bcb0"
+      url "https://github.com/morrow-lang/morrow/releases/download/v1.4.0/morrow-1.4.0-aarch64-apple-darwin.tar.gz"
+      sha256 "a38d1542b216462e64bc23e453722a7a18e26c48e063f98da6bf3b3b05476bce"
     end
 
     on_intel do
-      url "https://github.com/morrow-lang/morrow/releases/download/v1.3.0/morrow-1.3.0-x86_64-apple-darwin.tar.gz"
-      sha256 "f368abdcdca74641692c2cc6e39eedc0b006fbcd024ba77bcd01372c366f9ad8"
+      url "https://github.com/morrow-lang/morrow/releases/download/v1.4.0/morrow-1.4.0-x86_64-apple-darwin.tar.gz"
+      sha256 "756f3b03535ba6eef049a79128026c5f5da2d854a4ed662db9947985676dcef3"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/morrow-lang/morrow/releases/download/v1.3.0/morrow-1.3.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "a4ecd2eceb9a810fdf4786c322bd5430f8bee3108b1c0c2fd8a7786431855815"
+      url "https://github.com/morrow-lang/morrow/releases/download/v1.4.0/morrow-1.4.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "98d1707beb011d27fe5195507e22ca907d10e8cd2a432875fc34ea104014e3e9"
     end
 
     on_intel do
-      url "https://github.com/morrow-lang/morrow/releases/download/v1.3.0/morrow-1.3.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "61f8a1c1f2df5804a0eadf15f32c736d69e2de698eab1b5851989cf3efd127a5"
+      url "https://github.com/morrow-lang/morrow/releases/download/v1.4.0/morrow-1.4.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "12410973b4e38045c3591510dd671d37616e9356b43997ba98a03b0a679f0734"
     end
   end
 
