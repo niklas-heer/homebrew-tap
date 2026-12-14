@@ -30,11 +30,6 @@ cask "zeile" do
   app "Zeile.app"
   binary "#{appdir}/Zeile.app/Contents/MacOS/zeile"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-w", "com.niklasheer.zeile.homebrew", "1", "#{appdir}/Zeile.app"]
-  end
-
   zap trash: [
     "~/.config/zeile",
     "~/.local/share/zeile",

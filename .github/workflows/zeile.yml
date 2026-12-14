@@ -78,7 +78,7 @@ jobs:
           brew audit --strict --online --cask niklas-heer/tap/zeile
           brew install --cask niklas-heer/tap/zeile
           spctl --assess --verbose=2 /Applications/Zeile.app
-          test "$(xattr -p com.niklasheer.zeile.homebrew /Applications/Zeile.app)" = 1
+          test "$(find "$(brew --caskroom)/zeile" -type l -name Zeile.app -exec readlink {} \;)" = /Applications/Zeile.app
           zeile --version
           (cd "$(mktemp -d)" && zeile plugin catalog --json | jq -e '.count >= 12')
           brew uninstall --cask niklas-heer/tap/zeile
