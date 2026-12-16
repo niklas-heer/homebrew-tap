@@ -101,6 +101,14 @@ Declarative architecture diagrams and slide decks from KDL.
 brew install niklas-heer/tap/sceno
 ```
 
+Native binaries for macOS 13+ and Linux, on ARM64 and x86-64. See the
+[Sceno guide](https://github.com/niklas-heer/sceno#readme).
+
+The **Update sceno** workflow checks published stable releases hourly or on manual
+dispatch. It renders the formula from the release's `SHA256SUMS`, tests installation
+on macOS and Linux (ARM64 and x86-64), and opens an update PR. Merge that PR to
+publish the formula.
+
 ## tdx
 
 Markdown todos at terminal speed.
