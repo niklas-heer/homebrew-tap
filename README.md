@@ -2,6 +2,8 @@
 
 Homebrew formulae and casks maintained by Niklas Heer.
 
+Browse [formulae for macOS and Linux](https://packages.nheer.io/#brew) or [Mac app casks](https://packages.nheer.io/#cask) and copy the install command.
+
 ## Morrow
 
 A tiny, statically typed, deterministic, sandboxed language you can embed in 17 host languages or run as capability-gated standalone scripts.
