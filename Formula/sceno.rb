@@ -7,25 +7,25 @@ class Sceno < Formula
     depends_on macos: :ventura
 
     on_arm do
-      url "https://github.com/niklas-heer/sceno/releases/download/v0.5.3/sceno_darwin_arm64.tar.gz"
-      sha256 "9f76264dcc8ae79ea8d306703d2234adfb42aafc0b2f3b45af15232612f24269"
+      url "https://github.com/niklas-heer/sceno/releases/download/v0.5.4/sceno_darwin_arm64.tar.gz"
+      sha256 "59f0a997043c9c19292fde694eee939c138aa7cc684b9965a62613712f223e99"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/sceno/releases/download/v0.5.3/sceno_darwin_amd64.tar.gz"
-      sha256 "63f6a6e7c324bd6751c1957bc8fe1b8e6397795c9f2ca68c39a52d7915d92b89"
+      url "https://github.com/niklas-heer/sceno/releases/download/v0.5.4/sceno_darwin_amd64.tar.gz"
+      sha256 "00c7f3d4028538e0eecbd759432f2ffa5a8a73654522a24775edb830f9adaa2d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/niklas-heer/sceno/releases/download/v0.5.3/sceno_linux_arm64.tar.gz"
-      sha256 "89fffcaa7543d71eb38d9ad9bcae82357ebe235b6c2c6cc0710e01d1c9effdc7"
+      url "https://github.com/niklas-heer/sceno/releases/download/v0.5.4/sceno_linux_arm64.tar.gz"
+      sha256 "66513658777e2a676306fe7a562f204e2be38ca8e34ebcc84c1b7df36834c986"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/sceno/releases/download/v0.5.3/sceno_linux_amd64.tar.gz"
-      sha256 "2fa51b23103a333a235e6a03e49c6f19ee94d4dbc47e5500415f0211a30837dc"
+      url "https://github.com/niklas-heer/sceno/releases/download/v0.5.4/sceno_linux_amd64.tar.gz"
+      sha256 "410a9747e4f354bb0c1398736136e95929927d498415317d885f26f87fd2b91f"
     end
   end
 
