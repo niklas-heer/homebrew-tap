@@ -27,11 +27,12 @@ class ZdeckFormulaTest < Minitest::Test
     refute_match(/\A(an?|the|zdeck)\b|\.\z/i, desc)
   end
 
-  # v1.1.1 has no `completions` command, so only source builds may call it.
-  def test_only_head_builds_generate_completions
+  # `zdeck completions` exists since v1.2.0, so every build installs the scripts.
+  def test_every_build_generates_completions
     assert_equal [[:system, "cargo", "install", "crates/zdeck-cli"], [:completions, "bin/zdeck", "completions"]],
                  evaluate(head: true).tap(&:install).calls
-    assert_equal [[:bin_install, "zdeck"]], evaluate(head: false).tap(&:install).calls
+    assert_equal [[:bin_install, "zdeck"], [:completions, "bin/zdeck", "completions"]],
+                 evaluate(head: false).tap(&:install).calls
   end
 
   def test_caveats_show_usage_everywhere_and_glibc_only_for_linux_releases
@@ -50,6 +51,8 @@ class ZdeckFormulaTest < Minitest::Test
      'shells << "zsh" if OS.mac?', 'zdeck doctor --shell #{shell} --json',
      'system bin/"zdeck", "plugins", "new", "demo", "--dir", testpath',
      'shell_output("#{bin}/zdeck plugins test #{testpath}/demo.mr --json")',
+     'assert_path_exists bash_completion/"zdeck"', 'assert_path_exists zsh_completion/"_zdeck"',
+     'assert_path_exists fish_completion/"zdeck.fish"',
      'assert plugin_report.fetch("ok")', 'assert_operator plugin_report.fetch("passed"), :>, 0'].each do |line|
       assert_includes test_block, line
     end

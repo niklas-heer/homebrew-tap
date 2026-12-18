@@ -53,10 +53,10 @@ module ZdeckFormula
         def install
           if build.head?
             system "cargo", "install", *std_cargo_args(path: "crates/zdeck-cli")
-            generate_completions_from_executable(bin/"zdeck", "completions")
           else
             bin.install "zdeck"
           end
+          generate_completions_from_executable(bin/"zdeck", "completions")
         end
 
         def caveats
@@ -72,6 +72,9 @@ module ZdeckFormula
           expected = build.head? ? "zdeck " : "zdeck \#{version}"
           assert_match expected, shell_output("\#{bin}/zdeck --version")
           assert_match "tokyo-night", shell_output("\#{bin}/zdeck themes")
+          assert_path_exists bash_completion/"zdeck"
+          assert_path_exists zsh_completion/"_zdeck"
+          assert_path_exists fish_completion/"zdeck.fish"
 
           shells = ["bash"]
           shells << "zsh" if OS.mac?
