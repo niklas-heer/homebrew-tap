@@ -1,6 +1,6 @@
 class Zdeck < Formula
-  desc "Inline IDE interface over a persistent Zsh or Bash session"
-  homepage "https://github.com/niklas-heer/zdeck"
+  desc "Interactive Bash and Zsh prompt with completions and task discovery"
+  homepage "https://zdeck.nheer.io"
   license "MIT"
 
   head do
@@ -36,19 +36,19 @@ class Zdeck < Formula
   def install
     if build.head?
       system "cargo", "install", *std_cargo_args(path: "crates/zdeck-cli")
+      generate_completions_from_executable(bin/"zdeck", "completions")
     else
       bin.install "zdeck"
     end
   end
 
   def caveats
-    return unless OS.linux?
-
-    <<~EOS
+    text = <<~EOS
       Run `zdeck` to start your shell. Choose Bash or Zsh explicitly with
       `zdeck --shell bash` or `zdeck --shell zsh`.
-      The Linux release binaries require host glibc 2.39 or newer.
     EOS
+    text += "The Linux release binaries require host glibc 2.39 or newer.\n" if OS.linux? && !build.head?
+    text
   end
 
   test do
@@ -56,16 +56,17 @@ class Zdeck < Formula
     assert_match expected, shell_output("#{bin}/zdeck --version")
     assert_match "tokyo-night", shell_output("#{bin}/zdeck themes")
 
-    bash_report = JSON.parse(shell_output("#{bin}/zdeck doctor --shell bash --json"))
-    assert bash_report.fetch("healthy")
-    bash_check = bash_report.fetch("checks").find { |check| check.fetch("name") == "bash" }
-    assert_equal "ok", bash_check.fetch("status")
-
-    if OS.mac?
-      zsh_report = JSON.parse(shell_output("#{bin}/zdeck doctor --shell zsh --json"))
-      assert zsh_report.fetch("healthy")
-      zsh_check = zsh_report.fetch("checks").find { |check| check.fetch("name") == "zsh" }
-      assert_equal "ok", zsh_check.fetch("status")
+    shells = ["bash"]
+    shells << "zsh" if OS.mac?
+    shells.each do |shell|
+      report = JSON.parse(shell_output("#{bin}/zdeck doctor --shell #{shell} --json"))
+      assert report.fetch("healthy")
     end
+
+    # The starter plugin runs its own tests in the embedded Morrow runtime.
+    system bin/"zdeck", "plugins", "new", "demo", "--dir", testpath
+    plugin_report = JSON.parse(shell_output("#{bin}/zdeck plugins test #{testpath}/demo.mr --json"))
+    assert plugin_report.fetch("ok")
+    assert_operator plugin_report.fetch("passed"), :>, 0
   end
 end
