@@ -4,6 +4,30 @@ Homebrew formulae and casks maintained by Niklas Heer.
 
 Browse [formulae for macOS and Linux](https://packages.nheer.io/#brew) or [Mac app casks](https://packages.nheer.io/#cask) and copy the install command.
 
+## Usage
+
+Install a formula or cask by its full name. Homebrew adds the tap on first use:
+
+```bash
+brew install niklas-heer/tap/tdx
+brew install --cask niklas-heer/tap/focal
+```
+
+You can also add the tap on its own first:
+
+```bash
+brew tap niklas-heer/tap
+```
+
+Update with `brew update && brew upgrade`.
+
+| Type | Packages |
+| :--- | :--- |
+| Formulae | `kindred`, `kipferl`, `latchrun`, `morrow`, `quirl`, `repot`, `sceno`, `sideporch`, `tdx`, `vrdx`, `yearwood`, `zdeck`, `zeile` |
+| Casks (macOS apps) | `focal`, `keywink`, `spokn`, `takewise`, `zeile` |
+
+The sections below describe each package. `kipferl` and `quirl` have no section yet; see the [Kipferl site](https://kipferl.dev) and the [Quirl repository](https://github.com/niklas-heer/quirl).
+
 ## Morrow
 
 A tiny, statically typed, deterministic, sandboxed language you can embed in 17 host languages or run as capability-gated standalone scripts.
@@ -211,3 +235,7 @@ feed of its own: `brew upgrade --cask takewise` updates it. The **Casks** workfl
 finds new GitHub releases hourly and checks them the same way as the apps above.
 
 Using the fully qualified formula name lets Homebrew trust only the formula being installed instead of the complete third-party tap.
+
+## License
+
+The formulae, casks and scripts in this repository are available under the [MIT License](LICENSE). Each installed program keeps its own license.
