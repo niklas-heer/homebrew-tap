@@ -7,25 +7,25 @@ class Latchrun < Formula
     depends_on macos: :sequoia
 
     on_arm do
-      url "https://github.com/niklas-heer/latchrun/releases/download/v0.4.3/latchrun-v0.4.3-aarch64-apple-darwin.tar.gz"
-      sha256 "678d3573d084cc10a587254f2122ac79d00354d125629baa221e787066e15643"
+      url "https://github.com/niklas-heer/latchrun/releases/download/v0.5.0/latchrun-v0.5.0-aarch64-apple-darwin.tar.gz"
+      sha256 "6d851705d5b0524d2e2d9e3815c4b1791db0e2ff80d812a993060b4aa0e48d73"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/latchrun/releases/download/v0.4.3/latchrun-v0.4.3-x86_64-apple-darwin.tar.gz"
-      sha256 "9868db311ad8890320a66caf47ae6601bd820fe19224f6c313d457eca3df3d72"
+      url "https://github.com/niklas-heer/latchrun/releases/download/v0.5.0/latchrun-v0.5.0-x86_64-apple-darwin.tar.gz"
+      sha256 "c0ce57e21f6b792b7d0f982dfa11facd60fdc5dea82b6b4488fa38124da94f65"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/niklas-heer/latchrun/releases/download/v0.4.3/latchrun-v0.4.3-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "ad2cb5f990ef083d6a699a665201103de3446d896d2ce27d82c380af66839e9f"
+      url "https://github.com/niklas-heer/latchrun/releases/download/v0.5.0/latchrun-v0.5.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "59ca77afba917e028b4935308bf5b3fb99a2f6adc3e4a665a605a5e4c892c697"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/latchrun/releases/download/v0.4.3/latchrun-v0.4.3-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "6e9e8f5643aa7937a29c9d827207262f0582255a4e2eab8e46f76b034998085b"
+      url "https://github.com/niklas-heer/latchrun/releases/download/v0.5.0/latchrun-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "dc648821e939e2239e1bc00cfce8104adeebc404ed16a7a074a4bc1a0b55f55b"
     end
   end
 
@@ -39,8 +39,9 @@ class Latchrun < Formula
 
   def caveats
     upgrade = <<~EOS
-      After upgrading, run `latchrun service start`. It replaces an older running
-      service, which ends that service's active sessions.
+      After upgrading, run `latchrun service start` (or `latchrun service restart`
+      when ready to replace a daemon that still holds active sessions or cached
+      secrets).
     EOS
     return upgrade unless OS.linux?
 
