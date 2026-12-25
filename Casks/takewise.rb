@@ -1,6 +1,6 @@
 cask "takewise" do
-  version "0.3.0,6"
-  sha256 "bbf166657540f7843c887edcb53c83c1eeb183b26db9ca8878badb45a450aa1e"
+  version "0.4.0,8"
+  sha256 "9c55687bbd2b36f13fda0f5651071b642288fb67079f8a96fac193a5adc4d463"
 
   url "https://github.com/niklas-heer/takewise/releases/download/v#{version.csv.first}/Takewise-#{version.csv.first}-#{version.csv.second}.zip"
   name "Takewise"
