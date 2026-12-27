@@ -97,15 +97,13 @@ that PR to publish the formula. Until the first release exists, it does nothing.
 
 ## Kindred
 
-A local family-history graph built from Markdown person notes.
+Kindred 2 is a web app that runs with Docker, so it is not in this tap. Follow
+the [self-hosting guide](https://github.com/niklas-heer/kindred/blob/main/docs/self-host.md)
+to install it.
 
-```bash
-brew install niklas-heer/tap/kindred
-```
-
-Linux x86-64 binaries require host glibc 2.35 or newer.
-
-See the [Kindred user guide](https://github.com/niklas-heer/kindred/blob/main/docs/USER_GUIDE.md) for archive metadata, the browser viewer, and exports.
+The `kindred` formula still installs 0.1.0, the earlier command-line tool that
+builds a family graph from Markdown notes. It is deprecated and gets no updates.
+Its Linux x86-64 binary requires host glibc 2.35 or newer.
 
 ## Latchrun
 
