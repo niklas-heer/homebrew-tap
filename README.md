@@ -113,7 +113,7 @@ Local command sessions with scoped credentials, redacted output, and usage analy
 brew install niklas-heer/tap/latchrun
 ```
 
-Requires macOS 15 or newer, or GNU/Linux with host glibc 2.39 or newer.
+Requires macOS 15 or newer, or GNU/Linux with host glibc 2.28 or newer.
 
 See the [Latchrun documentation](https://github.com/niklas-heer/latchrun#readme) for profiles, providers, and optional OS sandbox requirements.
 

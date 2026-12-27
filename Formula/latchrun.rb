@@ -7,25 +7,25 @@ class Latchrun < Formula
     depends_on macos: :sequoia
 
     on_arm do
-      url "https://github.com/niklas-heer/latchrun/releases/download/v0.5.0/latchrun-v0.5.0-aarch64-apple-darwin.tar.gz"
-      sha256 "6d851705d5b0524d2e2d9e3815c4b1791db0e2ff80d812a993060b4aa0e48d73"
+      url "https://github.com/niklas-heer/latchrun/releases/download/v0.5.1/latchrun-v0.5.1-aarch64-apple-darwin.tar.gz"
+      sha256 "00037cff36406ff5caff2bbd1686881212fe053be66b98d0dc4fc5d8a88e83d1"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/latchrun/releases/download/v0.5.0/latchrun-v0.5.0-x86_64-apple-darwin.tar.gz"
-      sha256 "c0ce57e21f6b792b7d0f982dfa11facd60fdc5dea82b6b4488fa38124da94f65"
+      url "https://github.com/niklas-heer/latchrun/releases/download/v0.5.1/latchrun-v0.5.1-x86_64-apple-darwin.tar.gz"
+      sha256 "6635c947d587d3cf3693088bbce6227fc03618111085ec8ed9f1abbd9a061ca7"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/niklas-heer/latchrun/releases/download/v0.5.0/latchrun-v0.5.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "59ca77afba917e028b4935308bf5b3fb99a2f6adc3e4a665a605a5e4c892c697"
+      url "https://github.com/niklas-heer/latchrun/releases/download/v0.5.1/latchrun-v0.5.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "255188fc9f0532509dd950f567963237f35c5c565f6fa7202083aca859a411ec"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/latchrun/releases/download/v0.5.0/latchrun-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "dc648821e939e2239e1bc00cfce8104adeebc404ed16a7a074a4bc1a0b55f55b"
+      url "https://github.com/niklas-heer/latchrun/releases/download/v0.5.1/latchrun-v0.5.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "d65ee498d0d0f2833727e3aba45de7cc33604374ddee0513605bc0391d0c83ce"
     end
   end
 
@@ -46,7 +46,7 @@ class Latchrun < Formula
     return upgrade unless OS.linux?
 
     upgrade + <<~EOS
-      Linux release binaries require host glibc 2.39 or newer.
+      Linux release binaries require host glibc 2.28 or newer.
       Optional sandboxing also requires /usr/bin/bwrap and permitted user namespaces.
     EOS
   end
