@@ -1,6 +1,6 @@
 cask "focal" do
-  version "0.7.0,8"
-  sha256 "fe6328f2a6a9d5c3bdefe6d137c611018cfa579363fabdc1aa8b8d6ddabc64a7"
+  version "0.7.1,9"
+  sha256 "d31470963643f88ccbcecb5f0876870f7ad64ff72e96eeef5f4e5242f3994233"
 
   url "https://github.com/niklas-heer/focal/releases/download/v#{version.csv.first}/Focal-#{version.csv.first}-#{version.csv.second}.zip"
   name "Focal"
