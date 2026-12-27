@@ -3,6 +3,8 @@ class Kindred < Formula
   homepage "https://github.com/niklas-heer/kindred"
   license "MIT"
 
+  deprecate! date: "2026-12-27", because: "is the old command-line tool; Kindred 2 is a web app that runs with Docker"
+
   on_macos do
     on_arm do
       url "https://github.com/niklas-heer/kindred/releases/download/v0.1.0/kindred-aarch64-apple-darwin.tar.xz"
