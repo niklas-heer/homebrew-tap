@@ -64,7 +64,7 @@ module ZdeckFormula
             Run `zdeck` to start your shell. Choose Bash or Zsh explicitly with
             `zdeck --shell bash` or `zdeck --shell zsh`.
           EOS
-          text += "The Linux release binaries require host glibc 2.39 or newer.\\n" if OS.linux? && !build.head?
+          text += "The Linux release binaries require host glibc 2.28 or newer.\\n" if OS.linux? && !build.head?
           text
         end
 

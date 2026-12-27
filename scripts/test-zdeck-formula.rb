@@ -41,7 +41,7 @@ class ZdeckFormulaTest < Minitest::Test
       assert_includes caveats, "Run `zdeck` to start your shell."
       assert_includes caveats, "`zdeck --shell bash` or `zdeck --shell zsh`"
       assert caveats.end_with?("\n")
-      assert_equal linux && !head, caveats.include?("\nThe Linux release binaries require host glibc 2.39 or newer.\n")
+      assert_equal linux && !head, caveats.include?("\nThe Linux release binaries require host glibc 2.28 or newer.\n")
     end
   end
 

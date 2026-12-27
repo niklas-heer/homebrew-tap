@@ -11,25 +11,25 @@ class Zdeck < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/niklas-heer/zdeck/releases/download/v1.2.0/zdeck-v1.2.0-aarch64-apple-darwin.tar.gz"
-      sha256 "1a3992693bb61f4eb701d088d42d353af974d648a5b5c7f203c675d2cb4dc302"
+      url "https://github.com/niklas-heer/zdeck/releases/download/v1.2.1/zdeck-v1.2.1-aarch64-apple-darwin.tar.gz"
+      sha256 "331984bcc9203793d98e8d98b7efc2db02ed9cc3b2c88cafbfb96400c96c2a55"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/zdeck/releases/download/v1.2.0/zdeck-v1.2.0-x86_64-apple-darwin.tar.gz"
-      sha256 "1173ca892e18612457571762e980a24edfeefcadd94bf4639da4c9bd4d35e59f"
+      url "https://github.com/niklas-heer/zdeck/releases/download/v1.2.1/zdeck-v1.2.1-x86_64-apple-darwin.tar.gz"
+      sha256 "fd3a7054b55a690ff165b21a606b154f4190b8535d6619fb451aff6d6ee14da0"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/niklas-heer/zdeck/releases/download/v1.2.0/zdeck-v1.2.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "09b6480317f7d1983e2762ac373771e5b5c09493f72c2f4553867361e047b0e0"
+      url "https://github.com/niklas-heer/zdeck/releases/download/v1.2.1/zdeck-v1.2.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "ce0b37b3f5df1878e8ed9f2617ce6a0d6a0bcc9145a349d37ad0e849eede4f84"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/zdeck/releases/download/v1.2.0/zdeck-v1.2.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "fc416e01163dabd2030bbf6470f6ac7094db482edba28d522aed4f31e4e9df78"
+      url "https://github.com/niklas-heer/zdeck/releases/download/v1.2.1/zdeck-v1.2.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "ffc60edcc0e80f25bb113c8a4a9ec1745bd04c0ab24f39e0fc0f15fa28b454b3"
     end
   end
 
@@ -47,7 +47,7 @@ class Zdeck < Formula
       Run `zdeck` to start your shell. Choose Bash or Zsh explicitly with
       `zdeck --shell bash` or `zdeck --shell zsh`.
     EOS
-    text += "The Linux release binaries require host glibc 2.39 or newer.\n" if OS.linux? && !build.head?
+    text += "The Linux release binaries require host glibc 2.28 or newer.\n" if OS.linux? && !build.head?
     text
   end
 
