@@ -48,7 +48,7 @@ Engineering decisions in Markdown, with a local graph dashboard and AI-friendly 
 brew install niklas-heer/tap/vrdx
 ```
 
-Native binaries for macOS 15+ and GNU/Linux with glibc 2.39+, on ARM64 and x86-64.
+Native binaries for macOS 15+ and GNU/Linux with glibc 2.28+, on ARM64 and x86-64.
 No Rust toolchain is needed. See the [vrdx guide](https://github.com/niklas-heer/vrdx#readme).
 
 The **Update vrdx** workflow checks published stable releases hourly or on manual
@@ -164,7 +164,7 @@ An interactive Bash and Zsh prompt with completions and task discovery. Keep you
 brew install niklas-heer/tap/zdeck
 ```
 
-Native binaries for macOS (Apple silicon on macOS 11+ and Intel on macOS 10.12+) and GNU/Linux with glibc 2.39+, on ARM64 and x86-64. `brew install --HEAD niklas-heer/tap/zdeck` builds from source. See [zdeck.nheer.io](https://zdeck.nheer.io) for a demo, or the [zdeck guide](https://github.com/niklas-heer/zdeck#readme).
+Native binaries for macOS (Apple silicon on macOS 11+ and Intel on macOS 10.12+) and GNU/Linux with glibc 2.28+, on ARM64 and x86-64. `brew install --HEAD niklas-heer/tap/zdeck` builds from source. See [zdeck.nheer.io](https://zdeck.nheer.io) for a demo, or the [zdeck guide](https://github.com/niklas-heer/zdeck#readme).
 
 The **Update zdeck** workflow checks published stable releases hourly or on manual dispatch. It renders the formula from the release's `SHA256SUMS`, tests installation on macOS and Linux (ARM64 and x86-64), and opens an update PR. Merge that PR to publish the formula.
 
