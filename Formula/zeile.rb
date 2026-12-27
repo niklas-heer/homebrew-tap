@@ -14,8 +14,8 @@ class Zeile < Formula
     depends_on macos: :sonoma
 
     on_arm do
-      url "https://github.com/niklas-heer/zeile/releases/download/v1.6.0/zeile-v1.6.0-aarch64-apple-darwin.tar.gz"
-      sha256 "34b0f3bad38348e079b4616d7f2aec9ca4723c1d8a338fad950c71a61fe27ccb"
+      url "https://github.com/niklas-heer/zeile/releases/download/v1.7.0/zeile-v1.7.0-aarch64-apple-darwin.tar.gz"
+      sha256 "35e637d5c64352e23cbbe841a4c7871edd7cfdef9fa0409f313c93c3cb2fdc8e"
     end
   end
 
@@ -23,8 +23,8 @@ class Zeile < Formula
     depends_on arch: :x86_64
 
     on_intel do
-      url "https://github.com/niklas-heer/zeile/releases/download/v1.6.0/zeile-v1.6.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "0de145fb70cfd6d9080b5eb96149b0de11c9820c2977122068d065e9e0712e50"
+      url "https://github.com/niklas-heer/zeile/releases/download/v1.7.0/zeile-v1.7.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "f765b7095437ab955ecca01b367de274c505b42e7ae34621c61d3b8d64a496f3"
     end
   end
 
