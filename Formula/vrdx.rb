@@ -1,32 +1,32 @@
 class Vrdx < Formula
   desc "Engineering decisions in portable Markdown"
   homepage "https://github.com/niklas-heer/vrdx"
-  version "0.4.4"
+  version "0.5.0"
   license "MIT"
 
   on_macos do
     depends_on macos: :sequoia
 
     on_arm do
-      url "https://github.com/niklas-heer/vrdx/releases/download/v0.4.4/vrdx-v0.4.4-aarch64-apple-darwin.tar.gz"
-      sha256 "b4ab9462b47f81a9033ec2581fde1a900e84cbd5699e25dba05ec08bfeaa044c"
+      url "https://github.com/niklas-heer/vrdx/releases/download/v0.5.0/vrdx-v0.5.0-aarch64-apple-darwin.tar.gz"
+      sha256 "35d4d2fc986a362742348ad54025aae51e30d0ad44995baca6c0db3e3298cc24"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/vrdx/releases/download/v0.4.4/vrdx-v0.4.4-x86_64-apple-darwin.tar.gz"
-      sha256 "74dfcd0461a7046cc70297dd57ee01c7f93d9f5a154f5009a877c5b705e262c9"
+      url "https://github.com/niklas-heer/vrdx/releases/download/v0.5.0/vrdx-v0.5.0-x86_64-apple-darwin.tar.gz"
+      sha256 "38e99bed5ec403254583619ae9ee063bcae015bd69c907dd6255992b6151cdf8"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/niklas-heer/vrdx/releases/download/v0.4.4/vrdx-v0.4.4-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "6157b9e3017b11688844b8302a95fb7331ea8bc57b3591ee0c4121ffcabb5fc9"
+      url "https://github.com/niklas-heer/vrdx/releases/download/v0.5.0/vrdx-v0.5.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "7f286e2528787285a48df0cf4354b9d2d3234b34cdf6f304be83263a50cb41c7"
     end
 
     on_intel do
-      url "https://github.com/niklas-heer/vrdx/releases/download/v0.4.4/vrdx-v0.4.4-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "6877b8c38b3fe0411f703d94ef54e9f74e0ff9e5f93231e0939f987d28203453"
+      url "https://github.com/niklas-heer/vrdx/releases/download/v0.5.0/vrdx-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "3261ae0bb9c50b8d9217e597d54159beba600b047edda22d1215636845a3ca20"
     end
   end
 
