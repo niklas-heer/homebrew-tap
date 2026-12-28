@@ -1,6 +1,6 @@
 cask "spokn" do
-  version "0.4.0,9"
-  sha256 "b3662d576e60ac8d91251a702248ddad8021539914f2940cde05abc268e2a58f"
+  version "0.5.0,10"
+  sha256 "598d57fae6ce78779d1eec8975c0a9c9c2e1649d297d072ef7d22c5c07719860"
 
   url "https://github.com/niklas-heer/spokn-tts/releases/download/v#{version.csv.first}/Spokn-#{version.csv.first}-#{version.csv.second}.zip"
   name "Spokn"
