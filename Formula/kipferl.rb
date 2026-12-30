@@ -1,26 +1,26 @@
 class Kipferl < Formula
   desc "Bake Python CLI apps into fast standalone binaries"
   homepage "https://kipferl.dev"
-  version "0.9.7"
+  version "0.10.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/niklas-heer/kipferl/releases/download/v#{version}/kipferl-macos-aarch64"
-      sha256 "d72fa7bbbd100251b075c412fde3beffdaddf3d8668875139944569e8b512c64"
+      sha256 "030ef37f821f9ef0c5fc0b50cd8ab207f0b95207cdbb32da939d583e4749d25a"
     else
       url "https://github.com/niklas-heer/kipferl/releases/download/v#{version}/kipferl-macos-x86_64"
-      sha256 "d3f3730d0f7bb7b5a529e1b13dec9a810278cf06b5f16d874148874034c8d4d1"
+      sha256 "179218550df324c43ca737f77b1e3cdcf74313369f13f5f0d2c4226b1c7bf99d"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/niklas-heer/kipferl/releases/download/v#{version}/kipferl-linux-aarch64"
-      sha256 "15f74bf2f4bc744eec5785bd45fb306f5b49f41033b10eac8eed405c12ed60eb"
+      sha256 "28873169feb9079c1f6270a9f90a6d3f74a86df5bcc08977d4577dd3b5f1b2a5"
     else
       url "https://github.com/niklas-heer/kipferl/releases/download/v#{version}/kipferl-linux-x86_64"
-      sha256 "03514bf99be3b4e16f16eae681f6e21403aa8dcb9601787c1dc9ed636a97da92"
+      sha256 "c499ed262ee71b2af2a31ce47c419726e9b74b5d2b3702451fca852c5808b28f"
     end
   end
 
