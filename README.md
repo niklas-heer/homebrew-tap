@@ -23,7 +23,7 @@ Update with `brew update && brew upgrade`.
 
 | Type | Packages |
 | :--- | :--- |
-| Formulae | `kindred`, `kipferl`, `latchrun`, `morrow`, `quirl`, `repot`, `sceno`, `sideporch`, `tdx`, `vrdx`, `yearwood`, `zdeck`, `zeile` |
+| Formulae | `besuch`, `kindred`, `kipferl`, `latchrun`, `morrow`, `quirl`, `repot`, `sceno`, `sideporch`, `tdx`, `vrdx`, `yearwood`, `zdeck`, `zeile` |
 | Casks (macOS apps) | `focal`, `keywink`, `spokn`, `takewise`, `zeile` |
 
 The sections below describe each package. `kipferl` and `quirl` have no section yet; see the [Kipferl site](https://kipferl.dev) and the [Quirl repository](https://github.com/niklas-heer/quirl).
@@ -39,6 +39,22 @@ brew install niklas-heer/tap/morrow
 Installs the `morrow` CLI (including compiler, stdlib, and LSP), C99 and C++20 headers, `libmorrow_ffi`, and the `std/*.mr` modules for macOS and GNU/Linux on ARM64 and x86-64. `brew install --HEAD niklas-heer/tap/morrow` builds from source. See [morrow-lang.org](https://morrow-lang.org).
 
 The **Update Morrow** workflow checks published stable releases hourly or on manual dispatch. It renders the formula from the release's `SHA256SUMS`, tests installation on macOS and Linux (ARM64 and x86-64), and opens an update PR. Merge that PR to publish the formula.
+
+## Besuch
+
+Run small scripts from GitHub and choose what they may do on your computer.
+
+```bash
+brew install niklas-heer/tap/besuch
+```
+
+Native binaries for macOS and Linux, on ARM64 and x86-64. The Linux binaries are
+static. See the [Besuch guide](https://github.com/morrow-lang/besuch#readme).
+
+The **Update Besuch** workflow checks published stable releases hourly or on manual
+dispatch. It renders the formula from the release's `SHA256SUMS`, runs a script and
+builds an app on macOS and Linux, and opens an update PR. Merge that PR to publish
+the formula.
 
 ## vrdx
 
