@@ -37,7 +37,8 @@ class Besuch < Formula
     assert_match "besuch #{version}", shell_output("#{bin}/besuch --version")
     (testpath/"notes.txt").write "one\ntwo\n"
     script = pkgshare/"examples/report.mr"
-    run = "#{bin}/besuch run --accept low --block 'exec git'"
+    # Besuch 0.1.0 counts /var/tmp, where Homebrew tests on Linux, as a system folder.
+    run = "#{bin}/besuch run --accept medium --block 'exec git'"
     assert_match "2 lines", shell_output("#{run} #{script} notes.txt")
     # A built app runs without the command that made it.
     system bin/"besuch", "build", "-o", "report", script

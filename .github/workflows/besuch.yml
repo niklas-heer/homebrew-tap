@@ -30,7 +30,16 @@ jobs:
           gh api repos/morrow-lang/besuch/releases/latest > release.json
           release_tag=$(jq -r .tag_name release.json)
           gh release download "$release_tag" --repo morrow-lang/besuch --pattern SHA256SUMS
+          proposed=''
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && [ -f Formula/besuch.rb ]; then
+            proposed=$(mktemp)
+            cp Formula/besuch.rb "$proposed"
+          fi
           ruby scripts/besuch-formula.rb release.json SHA256SUMS > Formula/besuch.rb
+          if [ -n "$proposed" ] && ! diff -u "$proposed" Formula/besuch.rb; then
+            echo "::error file=Formula/besuch.rb::The proposed formula differs from the one generated for $release_tag. Regenerate it with scripts/besuch-formula.rb."
+            exit 1
+          fi
           if git ls-files --error-unmatch Formula/besuch.rb >/dev/null 2>&1 && git diff --quiet -- Formula/besuch.rb; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
           else
@@ -100,7 +109,15 @@ jobs:
           test -n "$version"
           branch="update/besuch-$version"
           # A closed update PR means the version was declined; do not propose it again.
-          if [ "$(gh pr list --state all --head "$branch" --json number --jq length)" -gt 0 ]; then
+          state=$(gh pr list --state all --head "$branch" --json state --jq '.[0].state // empty')
+          if [ "$state" = OPEN ]; then
+            # An earlier run may have stopped before it started the checks.
+            runs=$(gh run list --workflow besuch.yml --branch "$branch" --event workflow_dispatch --json databaseId --jq length)
+            if [ "$runs" -eq 0 ]; then
+              gh workflow run besuch.yml --ref "$branch"
+            fi
+          fi
+          if [ -n "$state" ]; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
@@ -109,7 +126,8 @@ jobs:
           git add Formula/besuch.rb
           git diff --cached --quiet && exit 0
           git commit -m 'chore(besuch): update verified release'
-          git push origin "$branch"
+          # Without a PR, the branch can only be left over from a run that stopped here.
+          git push --force origin "$branch"
           gh pr create --base main --head "$branch" --title "chore(besuch): update to $version" --body "Verified checksums and native Homebrew installation tests on Apple silicon macOS and on Linux, ARM64 and x86-64. Review and merge to publish the formula update."
           # Pull requests opened with GITHUB_TOKEN start their pull_request run in
           # 'action_required' (a maintainer must approve it). A dispatched run is not
