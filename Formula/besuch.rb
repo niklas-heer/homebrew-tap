@@ -5,25 +5,25 @@ class Besuch < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/morrow-lang/besuch/releases/download/v0.1.0/besuch-0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "d2a57aba1fe968f77c58d1df221b8c7914831a7de2b800d215c86b0f4c0d02ae"
+      url "https://github.com/morrow-lang/besuch/releases/download/v0.2.0/besuch-0.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "5ee930e897477a3e85c49ee675dabb271637a2a38439d4f64e1b3183e31fdd6e"
     end
 
     on_intel do
-      url "https://github.com/morrow-lang/besuch/releases/download/v0.1.0/besuch-0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "aa1b327b81c4c8a1f49e275d63a5be5fa17e8ecf5e0b94abc20d103fc512dd25"
+      url "https://github.com/morrow-lang/besuch/releases/download/v0.2.0/besuch-0.2.0-x86_64-apple-darwin.tar.gz"
+      sha256 "ded96d404c65cb439b27cc5a06b7f9df0d62ce032b60b32cae523340580ec468"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/morrow-lang/besuch/releases/download/v0.1.0/besuch-0.1.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "72229219dd6c801af7e20d8b5bed2d9fae953260d93900c03fd1f8a58d96ec52"
+      url "https://github.com/morrow-lang/besuch/releases/download/v0.2.0/besuch-0.2.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "7cdc28155562884696e518ea1988d403616ac36c0bd5bbf481e4e740e4ee0149"
     end
 
     on_intel do
-      url "https://github.com/morrow-lang/besuch/releases/download/v0.1.0/besuch-0.1.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "cee9b7bb584164aafe61c38b4736c0d7649cd5c573cf7247a3239ea6eb3d3213"
+      url "https://github.com/morrow-lang/besuch/releases/download/v0.2.0/besuch-0.2.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "338499207f4b093e87247d7cfed0e327c6ed0a0e66ecdc1981093cd763a5a3fc"
     end
   end
 
