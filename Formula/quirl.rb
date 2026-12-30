@@ -5,21 +5,21 @@ class Quirl < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/niklas-heer/quirl/releases/download/v0.9.0/quirl-v0.9.0-aarch64-apple-darwin.tar"
-      sha256 "ad42b307e8c625e6a62f812d5154dc0b4a9181c71ff30ea49c06179cdf51096f"
+      url "https://github.com/niklas-heer/quirl/releases/download/v0.9.1/quirl-v0.9.1-aarch64-apple-darwin.tar"
+      sha256 "eab70b99c762e8a7587ed09579a3c6f151e77929dffc38c98e3b19694d26d39d"
     else
-      url "https://github.com/niklas-heer/quirl/releases/download/v0.9.0/quirl-v0.9.0-x86_64-apple-darwin.tar"
-      sha256 "3ff3b502fcc08181c8b32613e384eabbc6363a3340018cc5246b82ea22c5f759"
+      url "https://github.com/niklas-heer/quirl/releases/download/v0.9.1/quirl-v0.9.1-x86_64-apple-darwin.tar"
+      sha256 "61f326ff585280403bcdc06e167b6e669f29c4fa269d0b21738a4c4375fb51e0"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/niklas-heer/quirl/releases/download/v0.9.0/quirl-v0.9.0-aarch64-unknown-linux-gnu.tar"
-      sha256 "80dcf7e9b6b76505287c8305ee9010d895633e9a204d299412538d3e25cfe3aa"
+      url "https://github.com/niklas-heer/quirl/releases/download/v0.9.1/quirl-v0.9.1-aarch64-unknown-linux-gnu.tar"
+      sha256 "915b38cbaba54b5d540182a3471e3314f82f57df2e9159c29c75f59f61880bd5"
     else
-      url "https://github.com/niklas-heer/quirl/releases/download/v0.9.0/quirl-v0.9.0-x86_64-unknown-linux-gnu.tar"
-      sha256 "09b140df7e5523996a2c2cc250927240ca89b358dcba02802c220481a35e29b1"
+      url "https://github.com/niklas-heer/quirl/releases/download/v0.9.1/quirl-v0.9.1-x86_64-unknown-linux-gnu.tar"
+      sha256 "7a568c01c48d6bbc09c970eb57b1b49dd506ba6d7c8aa87093b9338d4728e508"
     end
   end
 
@@ -29,7 +29,7 @@ class Quirl < Formula
   end
 
   test do
-    assert_match "quirl 0.9.0", shell_output("#{bin}/quirl --version")
+    assert_match "quirl 0.9.1", shell_output("#{bin}/quirl --version")
     %w[LICENSE THIRD_PARTY_NOTICES.md THIRD_PARTY_LICENSES.txt].each do |notice|
       assert_path_exists pkgshare/"licenses"/notice
     end
