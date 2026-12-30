@@ -54,10 +54,11 @@ module BesuchFormula
         test do
           assert_match "besuch \#{version}", shell_output("\#{bin}/besuch --version")
           (testpath/"notes.txt").write "one\\ntwo\\n"
-          report = shell_output("\#{bin}/besuch run --accept low --block 'exec git' \#{pkgshare}/examples/report.mr notes.txt")
-          assert_match "2 lines", report
+          script = pkgshare/"examples/report.mr"
+          run = "\#{bin}/besuch run --accept low --block 'exec git'"
+          assert_match "2 lines", shell_output("\#{run} \#{script} notes.txt")
           # A built app runs without the command that made it.
-          system bin/"besuch", "build", "-o", "report", pkgshare/"examples/report.mr"
+          system bin/"besuch", "build", "-o", "report", script
           assert_match "2 lines", shell_output("./report notes.txt")
         end
       end
