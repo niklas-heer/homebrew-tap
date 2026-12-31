@@ -6,17 +6,19 @@ Browse [formulae for macOS and Linux](https://packages.nheer.io/#brew) or [Mac a
 
 ## Usage
 
-Install a formula or cask by its full name. Homebrew adds the tap on first use:
+Install a formula (command-line tool) or cask (Mac app) by its full name. Homebrew adds the tap on first use and trusts only the package you install:
 
 ```bash
 brew install niklas-heer/tap/tdx
 brew install --cask niklas-heer/tap/focal
 ```
 
-You can also add the tap on its own first:
+To use short names such as `tdx`, add the tap and trust it. Homebrew 6 and newer refuse to load packages from a tap you have not trusted. This trusts every current and future package in the tap:
 
 ```bash
 brew tap niklas-heer/tap
+brew trust niklas-heer/tap
+brew install tdx
 ```
 
 Update with `brew update && brew upgrade`.
@@ -247,8 +249,6 @@ Requires macOS 14 or newer on Apple silicon. The cask installs `whisper-cpp` and
 `ffmpeg` and links the `takewise` command. Takewise is notarized but has no update
 feed of its own: `brew upgrade --cask takewise` updates it. The **Casks** workflow
 finds new GitHub releases hourly and checks them the same way as the apps above.
-
-Using the fully qualified formula name lets Homebrew trust only the formula being installed instead of the complete third-party tap.
 
 ## License
 
