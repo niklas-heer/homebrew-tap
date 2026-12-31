@@ -15,13 +15,15 @@ brew install niklas-heer/tap/tdx
 brew install --cask niklas-heer/tap/focal
 ```
 
-To use short names such as `tdx`, add the tap and trust it. Homebrew 6 and newer refuse to load packages from a tap you have not trusted. This trusts every current and future package in the tap:
+To use a short name such as `tdx`, add the tap and trust that formula. Homebrew 6 and newer refuse to load packages you have not trusted:
 
 ```bash
 brew tap niklas-heer/tap
-brew trust niklas-heer/tap
+brew trust --formula niklas-heer/tap/tdx
 brew install tdx
 ```
+
+To trust every current and future package in the tap instead, run `brew trust niklas-heer/tap`.
 
 Update with `brew update && brew upgrade`.
 
