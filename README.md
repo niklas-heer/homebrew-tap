@@ -1,6 +1,6 @@
 # Homebrew tap
 
-Homebrew formulae and casks maintained by Niklas Heer.
+Install Niklas Heer's command-line tools and Mac apps with [Homebrew](https://brew.sh).
 
 Browse [formulae for macOS and Linux](https://packages.nheer.io/#brew) or [Mac app casks](https://packages.nheer.io/#cask) and copy the install command.
 
@@ -23,12 +23,36 @@ brew install tdx
 
 Update with `brew update && brew upgrade`.
 
-| Type | Packages |
-| :--- | :--- |
-| Formulae | `besuch`, `kindred`, `kipferl`, `latchrun`, `morrow`, `quirl`, `repot`, `sceno`, `sideporch`, `tdx`, `vrdx`, `yearwood`, `zdeck`, `zeile` |
-| Casks (macOS apps) | `focal`, `keywink`, `spokn`, `takewise`, `zeile` |
+## Packages
 
-The sections below describe each package. `kipferl` and `quirl` have no section yet; see the [Kipferl site](https://kipferl.dev) and the [Quirl repository](https://github.com/niklas-heer/quirl).
+### Formulae for macOS and Linux
+
+| Formula | What it does |
+| :--- | :--- |
+| [`besuch`](#besuch) | Run small scripts from GitHub and choose what they may do |
+| [`kindred`](#kindred) | Deprecated: the earlier command-line tool of Kindred, a family tree app |
+| [`kipferl`](#kipferl) | Bake Python command-line apps into fast standalone binaries |
+| [`latchrun`](#latchrun) | Local command sessions with scoped credentials |
+| [`morrow`](#morrow) | Tiny, statically typed, sandboxed language you can embed |
+| [`quirl`](#quirl) | Shell with Bash-familiar commands, typed data pipelines and Lua extensions |
+| [`repot`](#repot) | Keep Git repositories organised, current and portable |
+| [`sceno`](#sceno) | Declarative architecture diagrams and slide decks from KDL |
+| [`sideporch`](#sideporch) | Small, self-hosted team chat that ships as one binary |
+| [`tdx`](#tdx) | Your todos, in Markdown, at terminal speed |
+| [`vrdx`](#vrdx) | Engineering decisions in portable Markdown |
+| [`yearwood`](#yearwood) | Embedded database with writable branches and replayable history |
+| [`zdeck`](#zdeck) | Interactive Bash and Zsh prompt with completions and task discovery |
+| [`zeile`](#zeile) | The command-line tool of the Zeile code editor, without the Mac app |
+
+### Casks for Mac apps
+
+| Cask | What it does |
+| :--- | :--- |
+| [`focal`](#focal) | Focused Markdown editor with live rendering, opened from the terminal |
+| [`keywink`](#keywink) | Command launcher with memorable key sequences and an on-screen key guide |
+| [`spokn`](#spokn) | Text-to-speech reader with karaoke-style highlighting |
+| [`takewise`](#takewise) | Record voiceover narration over a finished film, line by line |
+| [`zeile`](#zeile) | GPU-rendered code editor with its `zeile` command |
 
 ## Morrow
 
@@ -38,7 +62,7 @@ A tiny, statically typed, deterministic, sandboxed language you can embed in 17 
 brew install niklas-heer/tap/morrow
 ```
 
-Installs the `morrow` CLI (including compiler, stdlib, and LSP), C99 and C++20 headers, `libmorrow_ffi`, and the `std/*.mr` modules for macOS and GNU/Linux on ARM64 and x86-64. `brew install --HEAD niklas-heer/tap/morrow` builds from source. See [morrow-lang.org](https://morrow-lang.org).
+Installs the `morrow` CLI (including compiler, stdlib, and LSP), C99 and C++20 headers, `libmorrow_ffi`, and the `std/*.mr` modules for macOS and GNU/Linux on ARM64 and x86-64. The Linux binaries need glibc 2.39 or newer. `brew install --HEAD niklas-heer/tap/morrow` builds from source. See [morrow-lang.org](https://morrow-lang.org).
 
 The **Update Morrow** workflow checks published stable releases hourly or on manual dispatch. It renders the formula from the release's `SHA256SUMS`, tests installation on macOS and Linux (ARM64 and x86-64), and opens an update PR. Merge that PR to publish the formula.
 
@@ -111,7 +135,7 @@ prints the setup link, which is a one-time secret when the server runs with
 The **Update Sideporch** workflow checks published stable releases hourly or on
 manual dispatch. It renders the formula from the release's `SHA256SUMS`, tests
 installation and a running server on each platform, and opens an update PR. Merge
-that PR to publish the formula. Until the first release exists, it does nothing.
+that PR to publish the formula.
 
 ## Kindred
 
@@ -122,6 +146,33 @@ to install it.
 The `kindred` formula still installs 0.1.0, the earlier command-line tool that
 builds a family graph from Markdown notes. It is deprecated and gets no updates.
 Its Linux x86-64 binary requires host glibc 2.35 or newer.
+
+## Kipferl
+
+Write a command-line tool in Python and ship it as one file. The people who use it
+need no Python installation.
+
+```bash
+brew install niklas-heer/tap/kipferl
+```
+
+Native binaries for macOS and Linux, on ARM64 and x86-64. See
+[kipferl.dev](https://kipferl.dev) for the documentation and a demo in the browser.
+
+Each Kipferl release opens an update PR here. Merge that PR to publish the formula.
+
+## Quirl
+
+A shell with Bash-familiar commands, typed data pipelines and Lua extensions.
+
+```bash
+brew install niklas-heer/tap/quirl
+```
+
+Native binaries for macOS and GNU/Linux with glibc 2.28+, on ARM64 and x86-64. See
+[quirl.dev](https://www.quirl.dev/) for the documentation and a demo in the browser.
+
+Each Quirl release opens an update PR here. Merge that PR to publish the formula.
 
 ## Latchrun
 
@@ -229,7 +280,7 @@ brew install --cask niklas-heer/tap/focal
 Requires macOS 14 or newer on Apple silicon. The cask links the `focal` command,
 so `focal notes.md` and `focal .` work right away.
 
-All three apps are notarized and update themselves through Sparkle, so the casks set
+Keywink, Spokn and Focal are notarized and update themselves through Sparkle, so the casks set
 `auto_updates` and `brew upgrade` leaves them alone unless you pass `--greedy`.
 The **Casks** workflow reads each app's appcast hourly, then bumps, audits,
 installs, and checks the new release with Gatekeeper before opening an update PR.
