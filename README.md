@@ -2,6 +2,8 @@
 
 Install Niklas Heer's command-line tools and Mac apps with [Homebrew](https://brew.sh).
 
+![Terminal session: brew tap niklas-heer/tap adds the tap, brew trust allows it, and brew desc lists its 14 formulae with a one-line description of each.](assets/terminal.png)
+
 Browse [formulae for macOS and Linux](https://packages.nheer.io/#brew) or [Mac app casks](https://packages.nheer.io/#cask) and copy the install command.
 
 ## Usage
