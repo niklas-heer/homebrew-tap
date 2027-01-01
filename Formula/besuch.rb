@@ -5,30 +5,30 @@ class Besuch < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/morrow-lang/besuch/releases/download/v0.6.0/besuch-0.6.0-aarch64-apple-darwin.tar.gz"
-      sha256 "e772f4d49596dffb81095c1ecf8285573d6f92e4417387d6400f28a2d56dc233"
+      url "https://github.com/morrow-lang/besuch/releases/download/v0.7.0/besuch-0.7.0-aarch64-apple-darwin.tar.gz"
+      sha256 "8e785780fb78c96b8a427cee8f1b853dd37f9c56281334bc0feacaf77a067bd7"
     end
 
     on_intel do
-      url "https://github.com/morrow-lang/besuch/releases/download/v0.6.0/besuch-0.6.0-x86_64-apple-darwin.tar.gz"
-      sha256 "76bf086e6a35f24613f756498232cb2986bbfc8c2782a66d16dcb4ab7b54ef42"
+      url "https://github.com/morrow-lang/besuch/releases/download/v0.7.0/besuch-0.7.0-x86_64-apple-darwin.tar.gz"
+      sha256 "6305462b146e141cc54e8c944d796dcfacc7736e5e8624912d00f86104d230c5"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/morrow-lang/besuch/releases/download/v0.6.0/besuch-0.6.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "d1b556294aabcf6fd0829479000b485cebc8c21779372abb5498833e8ada72d3"
+      url "https://github.com/morrow-lang/besuch/releases/download/v0.7.0/besuch-0.7.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "b4e6289cc238c759943016ba6effd8e4a14ec65764ef55042a9df2f06982ebed"
     end
 
     on_intel do
-      url "https://github.com/morrow-lang/besuch/releases/download/v0.6.0/besuch-0.6.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "aea34ea487a29dbb6634676a23ccba04726762317e76949d56e64b9f133ab721"
+      url "https://github.com/morrow-lang/besuch/releases/download/v0.7.0/besuch-0.7.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "288204dfbaa44cb43d2d37239595ac87123fa32454e0b2038798ecbcee2052f4"
     end
   end
 
   def install
-    bin.install "besuch"
+    bin.install "besuch", "besuch-window"
     pkgshare.install "examples"
     prefix.install "THIRD_PARTY_LICENSES.txt"
   end
@@ -43,5 +43,7 @@ class Besuch < Formula
     # A built app runs without the command that made it.
     system bin/"besuch", "build", "-o", "report", script
     assert_match "2 lines", shell_output("./report notes.txt")
+    # Besuch starts this program for its windows. Without a question it closes at once.
+    pipe_output("#{bin}/besuch-window ask", "", 0)
   end
 end

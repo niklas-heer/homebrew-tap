@@ -46,7 +46,7 @@ module BesuchFormula
       #{stanzas}
 
         def install
-          bin.install "besuch"
+          bin.install "besuch", "besuch-window"
           pkgshare.install "examples"
           prefix.install "THIRD_PARTY_LICENSES.txt"
         end
@@ -61,6 +61,8 @@ module BesuchFormula
           # A built app runs without the command that made it.
           system bin/"besuch", "build", "-o", "report", script
           assert_match "2 lines", shell_output("./report notes.txt")
+          # Besuch starts this program for its windows. Without a question it closes at once.
+          pipe_output("\#{bin}/besuch-window ask", "", 0)
         end
       end
     RUBY
