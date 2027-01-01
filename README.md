@@ -78,8 +78,10 @@ Run small scripts from GitHub and choose what they may do on your computer.
 brew install niklas-heer/tap/besuch
 ```
 
-Native binaries for macOS and Linux, on ARM64 and x86-64. The Linux binaries are
-static. See the [Besuch guide](https://github.com/morrow-lang/besuch#readme).
+Native binaries for macOS and Linux, on ARM64 and x86-64. On Linux,
+`besuch` is static. The program for its windows needs glibc 2.35 or newer; on older
+systems, Besuch asks in the terminal. See the
+[Besuch guide](https://github.com/morrow-lang/besuch#readme).
 
 The **Update Besuch** workflow checks published stable releases hourly or on manual
 dispatch. It renders the formula from the release's `SHA256SUMS`, runs a script and
